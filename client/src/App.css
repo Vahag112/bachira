@@ -1,0 +1,17 @@
+header, main, footer{
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 95%;
+}
+
+@font-face {
+  font-family: manrope;
+  src: url('./fonts/Manrope-VariableFont_wght.ttf');
+  font-display: swap;
+}
+

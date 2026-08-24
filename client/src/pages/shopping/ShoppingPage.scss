@@ -1,0 +1,59 @@
+.shopping {
+    padding: 70px 0px;
+    min-height: 80dvh;
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        gap: 30px;
+
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            gap: 30px;
+            padding: 20px;
+            width: 70%;
+            border-radius: 8px;
+            border: 1px solid #000;
+
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .box {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            span {
+                font-size: 19px;
+            }
+
+            img {
+                width: 200px;
+                object-fit: cover;
+            }
+        }
+    }
+}
+
+
+.add {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 40%;
+    
+    a{
+        text-decoration: underline;
+        color: black;
+    }
+}

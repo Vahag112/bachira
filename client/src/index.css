@@ -1,0 +1,33 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img, button, svg{
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+img{
+  -webkit-user-drag: none;
+}
+
+ul{
+  list-style: none;
+}
+
+button{
+  border: none;
+  cursor: pointer;
+  font-family: 'manrope';
+}
+
+a{
+  text-decoration: none;
+}
+
+body{
+  font-family: 'manrope';
+}
+

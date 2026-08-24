@@ -1,0 +1,87 @@
+.lr{
+    height: calc(100dvh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #3C9379;
+        background: #3C9379;
+        height: 90%;
+        border-radius: 40px;
+        padding: 20px;
+        flex-direction: column;
+        gap: 50px;
+        position: relative;
+
+
+        h2{
+            color: white;
+            font-size: 50px;
+            font-weight: normal;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 50px;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+
+            .box{
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            input{
+                width: 400px;
+                padding: 7px;
+                border-radius: 8px;
+                border: 1px solid white;
+                background: transparent;
+                font-size: 17px;
+                outline: none;
+                color: white;
+                &::placeholder{
+                    color: white;
+                    opacity: 0.5;
+                }
+            }
+
+            span{
+                background: red;
+                padding: 3px 10px;
+                color: white;
+                border-radius: 8px;
+                cursor: default;
+                user-select: none;
+            }
+
+
+            button{
+                align-self: flex-start;
+                background: white;
+                color: #3C9379;
+                font-size: 16px;
+                padding: 9px 24px;
+                border-radius: 8px;
+                border: 1px solid white;
+                transition: .2s ease;
+
+
+                &:hover{
+                    background: transparent;
+                    color: white;
+                }
+            }
+        }
+    }
+}

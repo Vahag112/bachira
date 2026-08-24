@@ -1,0 +1,58 @@
+header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        h1>a {
+            color: #101913;
+
+            span {
+                color: #3C9379;
+            }
+        }
+
+        ul {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+
+            li>a {
+                color: #535A56;
+            }
+        }
+
+        .btns {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+
+            a{
+                 color: #535A56;
+
+                 svg{
+                    font-size: 22px;
+                 }
+            }
+
+
+
+
+            button {
+                padding: 9px 20px;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 500;
+                background: #3C9379 ;
+                color: white;
+            }
+        }
+    }
+}

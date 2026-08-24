@@ -1,0 +1,51 @@
+.bestPlace {
+    padding: 40px 0px;
+
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            justify-content: center;
+            gap: 20px;
+
+            h2 {
+                font-size: clamp(30px, 7vw, 54px);
+                font-weight: 700;
+                color: #101913;
+
+
+            }
+
+            p {
+                font-size: 14px;
+                font-weight: 400;
+                font-size: clamp(12px, 3vw, 14px);
+                color: #535A56;
+
+            }
+
+            button {
+                margin-top: 20px;
+                padding: 13px 24px;
+                background: #3C9379;
+                font-size: 16px;
+                font-weight: 500;
+                color: white;
+                border-radius: 8px;
+                border: 1px solid #3C9379;
+                transition: .3s;
+
+                &:hover{
+                    background: transparent;
+                    color:#3C9379 ;
+                }
+            }
+        }
+    }
+
+}
