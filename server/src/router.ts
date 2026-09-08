@@ -1,10 +1,11 @@
 import { Router } from "express";
 import { handleErrors, isGuest, isLoggedIn, loadCurrentUser } from "./middleware.js";
 import { loginV, registerV } from "./validator.js";
-import { login, logout, refresh, register } from "./controllers/users.js";
+import { avatar, login, logout, refresh, register, removeAvatar } from "./controllers/users.js";
 import { products } from "./controllers/products.js";
 import { error500handler, mainErrorHandler, notFoundHandler } from "./errorhandlers.js";
-import { removeShopping, shopping, shoppingPage } from "./controllers/shopping.js";
+import { decreaseShopping, increaseShopping, removeShopping, shopping, shoppingPage } from "./controllers/shopping.js";
+import { avatarUpload } from "./uploaders.js";
 const router = Router()
 
 
@@ -15,7 +16,7 @@ router.post('/login', isGuest, loginV, handleErrors, login)
 router.post('/refresh', refresh)
 router.post('/logout', logout)
 
-
+router.put('/avatar', isLoggedIn, avatarUpload.single('avatar'), avatar)
 
 
 router.get('/me',(req, res) => {
@@ -23,7 +24,9 @@ router.get('/me',(req, res) => {
         return res.sendStatus(401)
     }
     res.status(200).json({
-        username: req.user.username
+        username: req.user.username,
+        avatar: req.user.avatar,
+        id: req.user.id
     })
 })
 
@@ -33,6 +36,10 @@ router.get('/', products)
 
 router.post('/:id', isLoggedIn, shopping )
 router.delete('/shopping/:id',isLoggedIn , removeShopping)
+router.delete('/avatar/:id', isLoggedIn, removeAvatar)
+router.put('/shopping/:id/increase', isLoggedIn, increaseShopping)
+router.put('/shopping/:id/decrease', isLoggedIn, decreaseShopping)
+
 router.use(notFoundHandler)
 router.use(mainErrorHandler, error500handler)
 

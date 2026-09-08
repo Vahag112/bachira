@@ -35,6 +35,7 @@ export async function loadCurrentUser(req: Request, res: Response, next: NextFun
             const user = await getUser(name)
             req.user = {
                 username: user.username,
+                avatar: user.avatar, 
                 id: user._id
             }
             

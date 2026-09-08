@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { addShopping, deleteShopping, shoppingM } from "../models/shopping.js";
+import { addShopping, decreaseQuantity, deleteShopping, increaseQuantity, shoppingM } from "../models/shopping.js";
 import { getProductItem } from "../models/products.js";
 import createError from 'http-errors'
 
@@ -40,9 +40,10 @@ export async function shoppingPage(req: Request<Param>, res: Response, next: Nex
             throw createError(404, 'Not found')
         }
 
-        const s = await shoppingM(req.user.id!)
+        const shopping = await shoppingM(req.user.id)
         
-        res.json({ shopping: s })
+        
+        res.json(shopping)
     } catch (err) {
         next(err)
     }
@@ -58,8 +59,57 @@ export async function removeShopping(req: Request, res: Response, next: NextFunc
             throw createError(404, 'Not found')
         }
 
-        await deleteShopping(id, req.user.id)
+        const result = await deleteShopping(id, req.user.id)
+        if(!result){
+            throw createError(404, 'Shopping item not found')
+        }
         res.status(204).end()
+
+    } catch (err) {
+        next(err)
+    }
+}
+
+
+export async function increaseShopping(req: Request, res: Response, next: NextFunction) {
+    try {
+        const {id} = req.params
+
+        if(!id || typeof id !== 'string'){
+            throw createError(404, 'Not found')
+        }
+
+       const result = await increaseQuantity(id, req.user.id)
+
+       if(!result){
+        throw createError(404, 'Not found')
+       }
+
+        res.status(204).end()
+        
+    } catch (err) {
+        next(err)
+    }
+}
+
+
+export async function decreaseShopping(req: Request, res: Response, next: NextFunction) {
+    try {
+        const {id} = req.params
+
+        if(!id || typeof id !== 'string'){
+            throw createError(404, 'Not found')
+        }
+
+        const result = await decreaseQuantity(id, req.user.id)
+
+        
+       if(!result){
+        throw createError(404, 'Not found')
+       }
+        
+        res.status(204).end()
+
 
     } catch (err) {
         next(err)

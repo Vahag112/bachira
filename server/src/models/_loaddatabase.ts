@@ -14,6 +14,10 @@ const scUser = new Schema({
     refreshTokenHash: {
         type: String,
         default: null
+    },
+    avatar: {
+        type: String,
+        default: null
     }
 },
 {

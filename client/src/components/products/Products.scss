@@ -45,3 +45,64 @@
         }
     }
 }
+
+
+
+.message {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: gray;
+    padding: 10px 20px;
+    z-index: 222;
+    border-radius: 15px;
+    color: white;
+    transform: translateX(200%);
+    animation: show .8s linear forwards;
+}
+
+
+@keyframes show {
+    30% {
+        transform: translateX(0);
+    }
+    50%{
+        transform: translateX(0);
+    }
+    80% {
+        transform: translateX(0) translateY(-100px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(0) translateY(-150px);
+        opacity: 0;
+    }
+}
+
+
+
+
+@media(max-width: 1220px){
+    .products > .container{
+        .content{
+            flex-wrap: wrap;
+            gap: 50px 15px;
+        }
+    }
+}
+
+
+
+
+
+@media(max-width: 916px){
+    .products > .container{
+        .content{
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px clamp(20px, calc(-77.222px + 13.889vw), 50px);
+        }
+    }
+}
+

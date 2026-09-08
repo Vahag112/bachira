@@ -10,12 +10,10 @@ import NotFound from './pages/notFound/NotFound'
 import PublicLayout from './layouts/PublicLayout'
 
 import { useEffect, useState } from 'react'
-import { AuthContext, RefreshContext, baseUrl } from './utility'
+import { AuthContext, RefreshContext, baseUrl, type User } from './utility'
 import ScrollToTop from './ScrollToTop'
+import Users from './pages/user/Users'
 
-export type User = {
-  username: string
-}
 
 
 function App() {
@@ -75,7 +73,10 @@ useEffect(() => {
 
       if (userResponse.ok) {
         const data = await userResponse.json()
+        
         setUser(data)
+        console.log(user);
+        
       } else {
         setUser(null)
       }
@@ -93,7 +94,9 @@ useEffect(() => {
 
   return (
     <>
-      {loadingUser ? <div>loading...</div> : (
+      {
+        loadingUser ? <div className="loading"><p>loading...</p></div> : (
+
         <RefreshContext.Provider value={{ refreshList, refresh }}>
           <AuthContext.Provider value={{ user, acceptUser }}>
             <ScrollToTop />
@@ -103,11 +106,13 @@ useEffect(() => {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/shopping" element={<ShoppingPage />} />
+                <Route path='/users' element={<Users />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AuthContext.Provider>
         </RefreshContext.Provider>
+
       )}
     </>
   )

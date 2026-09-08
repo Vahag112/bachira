@@ -9,9 +9,37 @@ export async function addShopping(add:AddShopping) {
 
 
 export async function shoppingM(userID: string) {
-    return await Shopping.find({user: userID}).populate('product')
+    const shopping = await Shopping.find({user: userID}).populate('product')
+    const total = shopping.reduce((sum, item: any) => {
+        return sum + item.product.price * item.quantity;
+    }, 0)
+
+    return {
+        shopping, 
+        total
+    }
+
 }
 
 export async function deleteShopping(id: string, user: string) {
     return await Shopping.findOneAndDelete({_id: id, user: user})
+}
+
+
+export async function increaseQuantity(id: string, user: string) {
+    return await Shopping.findOneAndUpdate(
+        { _id: id, user },
+        { $inc: { quantity: 1 } },
+        { new: true }
+    );
+}
+
+
+
+export async function decreaseQuantity(id: string, user: string) {
+    return await Shopping.findOneAndUpdate(
+        {_id: id, user, quantity: {$gt: 1}},
+        {$inc: {quantity: -1}},
+        {new: true}
+    )
 }

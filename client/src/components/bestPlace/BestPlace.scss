@@ -14,7 +14,7 @@
             gap: 20px;
 
             h2 {
-                font-size: clamp(30px, 7vw, 54px);
+                font-size: clamp(35px, 6vw, 54px);
                 font-weight: 700;
                 color: #101913;
 
@@ -40,12 +40,60 @@
                 border: 1px solid #3C9379;
                 transition: .3s;
 
-                &:hover{
+                &:hover {
                     background: transparent;
-                    color:#3C9379 ;
+                    color: #3C9379;
                 }
             }
         }
+
+
+        img {
+            max-width: 700px;
+            width: 100%;
+
+        }
     }
 
+}
+
+
+
+@media(max-width: 1210px) {
+    .bestPlace>.container {
+        img {
+            max-width: 600px;
+        }
+    }
+}
+
+
+
+
+@media(max-width: 1110px) {
+    .bestPlace>.container {
+        img {
+            max-width: 500px;
+        }
+    }
+}
+
+
+
+@media(max-width: 998px) {
+    .bestPlace>.container {
+        flex-wrap: wrap;
+        gap: 20px;
+
+
+        img {
+            max-width: 700px;
+        }
+
+
+        .content > a button {
+            padding: 10px 21px !important;
+            font-size: 14px;
+        }
+    }
 }

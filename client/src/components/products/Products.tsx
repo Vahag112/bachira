@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import './Products.scss'
 import { baseUrl, RefreshContext, AuthContext } from '../../utility'
 import type { Product } from '../../types/product'
@@ -9,6 +9,9 @@ export default function Products() {
     const {refresh, refreshList} = useContext(RefreshContext)
     const redirect = useNavigate()
     const {user} = useContext(AuthContext)
+    const [showToast, setShowToast] = useState(false)
+    const toastTimeout = useRef<null | number>(null);
+
 
     useEffect(() => {
         (async () => {
@@ -22,6 +25,23 @@ export default function Products() {
         })()
     }, [user,refresh])
 
+
+    function showToastMessage() {
+        if (toastTimeout.current) {
+            clearTimeout(toastTimeout.current);
+        }
+
+        setShowToast(false);
+
+        setTimeout(() => {
+            setShowToast(true);
+
+            toastTimeout.current = setTimeout(() => {
+                setShowToast(false);
+            }, 1000);
+        }, 10);
+    }
+
     async function add(id: string) {
         if(!user) return redirect('/login');
         const response = await fetch(`${baseUrl}/${id}`, {
@@ -30,6 +50,7 @@ export default function Products() {
         })
         if(response.ok){
             refreshList()
+            showToastMessage()
         }else{
             alert(response.status + ': ' + response.statusText)
         }
@@ -53,6 +74,11 @@ export default function Products() {
                     }
                 </div>
 
+               {showToast &&
+                    <div className="message">
+                        Added to cart
+                    </div>
+                }     
             </div>
         </div>
     )

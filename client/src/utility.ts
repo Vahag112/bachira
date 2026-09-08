@@ -5,6 +5,8 @@ export const baseUrl = 'http://localhost:5200'
 
 export type User = {
     username: string
+    avatar: string | null
+    id: string
 }
 
 type AuthContextType = {

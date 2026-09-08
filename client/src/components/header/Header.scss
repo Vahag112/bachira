@@ -11,6 +11,10 @@ header {
 
         h1>a {
             color: #101913;
+            font-size: clamp(25px, 4vw, 32px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
             span {
                 color: #3C9379;
@@ -21,10 +25,11 @@ header {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 40px;
+            gap: clamp(20px, 3vw, 40px);
 
             li>a {
                 color: #535A56;
+                font-size: clamp(13px, 2vw, 16px);
             }
         }
 
@@ -36,6 +41,7 @@ header {
 
             a{
                  color: #535A56;
+                font-size: clamp(13px, 2vw, 16px);
 
                  svg{
                     font-size: 22px;
@@ -46,13 +52,76 @@ header {
 
 
             button {
-                padding: 9px 20px;
+                padding: clamp(7px , 1vw, 9px) clamp(17px, 1.5vw, 20px);
                 border-radius: 8px;
-                font-size: 16px;
+                font-size: clamp(13px, 1.5vw, 16px);
                 font-weight: 500;
                 background: #3C9379 ;
                 color: white;
             }
+
+            .bars{
+                background: transparent;
+                font-size: 23px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                display: none;
+                
+                svg{
+                   fill: #535A56; 
+                }
+                
+            }
         }
+
+        
+    }
+}
+
+
+
+@media(max-width: 650px){
+    header> .container > nav{
+        position: fixed;
+        width: 200px;
+        padding: 35px 20px;
+        right: 0;
+        top: 70px;
+        transition: .3s ease;
+        transform: translateX(150%);
+        border-radius: 8px 0 0 8px;
+        background: #3C9379;
+        z-index: 999;
+
+        ul{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            li{
+                border-bottom: 1px solid white;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;    
+                padding-bottom: 10px;
+                a{
+                    color: white;
+                }
+            }
+        }
+
+
+        &.active{
+            transform: translateX(0%);
+        }
+        
+    }
+
+    header > .container .btns > .bars{
+        display: flex;
     }
 }

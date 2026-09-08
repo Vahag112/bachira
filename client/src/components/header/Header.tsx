@@ -1,15 +1,17 @@
 import { Link, useNavigate } from 'react-router-dom'
 import './Header.scss'
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { AuthContext, baseUrl } from '../../utility'
 import { CiUser } from "react-icons/ci";
 import { IoIosLogOut } from "react-icons/io";
 import { IoBagOutline } from "react-icons/io5";
+import { FaBarsStaggered } from 'react-icons/fa6';
 
 
 export default function Header() {
     const redirect = useNavigate()
     const {user, acceptUser} = useContext(AuthContext)
+    const [open, setOpen] = useState(false)
     
     
     const navList: {item: string, href: string}[] = [
@@ -41,7 +43,7 @@ export default function Header() {
     <header>
         <div className="container">
             <h1><Link to='/'>Ba<span>chira</span></Link></h1>  
-            <nav>
+            <nav className={open ? 'active' : ''}>
                 <ul>
                     {
                         navList.map(elem => (
@@ -53,7 +55,7 @@ export default function Header() {
             <div className="btns">
                 {user ? (
                     <>
-                    <Link to='/'><CiUser /></Link>
+                    <Link to='/users'><CiUser /></Link>
                     <Link to='/shopping'><IoBagOutline /></Link>
                     <IoIosLogOut onClick={logout}/>
                     </>
@@ -63,6 +65,7 @@ export default function Header() {
                     <Link to='/register'><button>Register</button></Link>
                     </>
                 )}
+                <button className="bars" onClick={() => {setOpen(prev => !prev)}}><FaBarsStaggered /></button>
             </div>
         </div>
     </header>

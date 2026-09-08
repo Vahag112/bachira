@@ -6,11 +6,10 @@ import Products from "../components/products/Products";
 export default function MainPage() {
   return (
     <>
-      <BestPlace />
+      <BestPlace /> 
       <Categories />
       <Choose />
       <Products />
-      
     </>
   )
 }

@@ -7,9 +7,9 @@ export default function PublicLayout() {
     <>
       <Header />
 
-      <main>
-        <Outlet />
-      </main>
+        <main>
+          <Outlet />
+        </main>
 
       <Footer />
     </>
